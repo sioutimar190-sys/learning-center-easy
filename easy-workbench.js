@@ -67,6 +67,12 @@ function render(next) {
   for(const tab of tabs){const selected=tab.dataset.mode===mode;tab.setAttribute('aria-selected',String(selected));tab.tabIndex=selected?0:-1;}
   el('panel').setAttribute('aria-labelledby','easy-tab-'+mode);
   el('task-title').textContent=modes[mode].title;el('task-description').textContent=modes[mode].desc;
+  const brief = {
+    write: ['Meeting Παρασκευή 10:00, 30′, όποιος μπορεί.', 'Συνάντηση Παρασκευή στις 10:00, για 30 λεπτά. Προαιρετική συμμετοχή.'],
+    organize: ['Η Άννα στέλνει την προσφορά μέχρι Πέμπτη. Να ελεγχθεί η τιμή.', 'Προσφορά: Άννα, Πέμπτη. Έλεγχος τιμής: δεν ορίστηκε υπεύθυνος.'],
+    check: ['Πηγή: Τρίτη, μόνο PDF. Προσχέδιο: Τετάρτη, PDF και Word.', 'Κράτα την Τρίτη και μόνο το PDF.']
+  }[mode];
+  el('before-brief').textContent=brief[0];el('after-brief').textContent=brief[1];
   el('before').textContent=modes[mode].before;el('after').textContent=modes[mode].after;
   el('next').textContent=modes[mode].next;
   input.placeholder=mode==='check'?'Πηγή: …\nΠροσχέδιο: …':'Επικόλλησε τις σημειώσεις σου ή βάλε το παράδειγμα.';
